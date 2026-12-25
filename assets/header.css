@@ -37,6 +37,6 @@
   [aria-expanded="true"] .nav-toggle__bars::after{transform:translateY(-8px) rotate(-45deg);background:#fff}
 }
 @media (max-width:719px){.quote-btn__more{display:none}}
-@media (max-width:419px){.site-header__inner{column-gap:4px;padding:12px 14px}.brand img{height:29px}.quote-btn{padding:0 9px;font-size:14px}}
+@media (max-width:459px){.site-header__inner{column-gap:4px;padding:12px 14px}.brand img{height:29px}.quote-btn{padding:0 9px;font-size:14px}}
 @media (max-width:359px){.site-header__inner{padding:12px 10px}.brand img{height:25px}}
 @media (prefers-reduced-motion:reduce){.nav-toggle__bars::before,.nav-toggle__bars::after{transition:none}}
