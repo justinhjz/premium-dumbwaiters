@@ -27,7 +27,7 @@ section.alt{background:var(--light)}
 /* Photos */
 .photo,.photo img{display:block;width:100%}.photo img{height:100%;object-fit:cover;background:#33383d}
 .photo--banner{height:clamp(220px,33vw,560px)}
-.hero{position:relative;padding:0;height:min(calc(100vh - 72px),56.25vw);min-height:560px;overflow:hidden;background:var(--ink)}
+.hero{position:relative;padding:0;height:min(calc(100vh - 112px),56.25vw);min-height:560px;overflow:hidden;background:var(--ink)}
 .hero .photo{position:absolute;inset:0;height:100%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,23,26,.82),rgba(20,23,26,.25) 75%)}
 .hero__text{position:absolute;z-index:1;inset:auto 0 0;max-width:1440px;margin:auto;padding:0 var(--edge) var(--s5)}
@@ -78,6 +78,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:var(--s3
 .price{margin-bottom:var(--s3);color:var(--ink);font-size:var(--h2);font-weight:600;line-height:1.05;letter-spacing:-.025em}.price span{font-size:22px;letter-spacing:0}
 caption{text-align:left;font-size:20px;font-weight:600;padding-bottom:var(--s2)}
 .video{aspect-ratio:16/9;background:var(--ink)}.video iframe{display:block;width:100%;height:100%;border:0}
+.price+.price{margin-top:-8px;font-size:clamp(24px,2.6vw,34px)}.note{margin-top:var(--s2);font-size:15px}
 .scroll{overflow-x:auto}.scroll table{min-width:640px}.fit table{min-width:0}
 .split ul{padding-left:20px}.split li,.split li::marker{color:#fff}
 
@@ -115,7 +116,7 @@ footer li a{display:inline-block;padding:6px 0;text-decoration:none}footer li a:
   :root{--edge:20px}
   .tiles,.g2,.g3,.g21,.g12,.row,.split,.cols{grid-template-columns:1fr}
   .tiles{row-gap:var(--s4)}.row.rev>.ph{order:0}
-  .hero{height:auto;min-height:0;aspect-ratio:4/5;max-height:calc(100vh - 60px)}
+  .hero{height:auto;min-height:0;aspect-ratio:4/5;max-height:calc(100vh - 100px)}
   .hero::after{background:linear-gradient(0deg,rgba(20,23,26,.88),rgba(20,23,26,.1) 85%)}
   .hero__text{padding-bottom:var(--s4)}.hero p{font-size:20px}
   .photo--banner{height:auto;aspect-ratio:3/2}
