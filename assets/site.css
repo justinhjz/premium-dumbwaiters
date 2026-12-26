@@ -6,7 +6,7 @@
   --h-hero:clamp(44px,7.6vw,104px);--h1:clamp(40px,6vw,80px);--h2:clamp(32px,4.2vw,56px)
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:96px}
+html{scroll-padding-top:96px;scrollbar-gutter:stable}
 body{margin:0;background:var(--white);color:var(--ink);font:17px/1.55 Archivo,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 img{max-width:100%}a{color:inherit;text-underline-offset:4px}
 main a:focus-visible,footer a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}

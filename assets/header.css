@@ -15,9 +15,9 @@
 .brand img{display:block;width:auto;height:36px}
 .primary-nav{margin-left:auto}
 .primary-nav ul{display:flex;gap:28px;margin:0;padding:0;list-style:none}
-.primary-nav a{display:block;padding:12px 0;border-bottom:3px solid transparent;color:#f7f7f7;font-size:16px;text-decoration:none;white-space:nowrap}
+.primary-nav a{display:block;padding:12px 0;border-bottom:3px solid transparent;color:#f7f7f7;font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap}
 .primary-nav a:hover{border-color:#8a8a8a}
-.primary-nav a[aria-current]{border-color:#ffb81c;font-weight:700}
+.primary-nav a[aria-current]{border-color:#ffb81c}
 .quote-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:#ffb81c;color:#14171a;font-size:16px;font-weight:700;text-decoration:none;white-space:pre}
 .quote-btn:hover{background:#ffd06a}
 .site-header a:focus-visible,.nav-toggle:focus-visible{outline:3px solid #fff;outline-offset:3px}
