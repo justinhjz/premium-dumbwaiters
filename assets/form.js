@@ -1,7 +1,31 @@
-document.addEventListener('submit', e => {
-  // GitHub Pages cannot receive forms, so this opens an email with the details filled in.
+// Sends the enquiry form to the business inbox through formsubmit.co, because GitHub Pages cannot receive forms.
+const form = document.getElementById('quote');
+if (form) form.addEventListener('submit', async e => {
   e.preventDefault();
-  const lines = [...e.target.querySelectorAll('input,textarea,select')].filter(f => f.value)
-    .map(f => f.name + ': ' + f.value);
-  location.href = 'mailto:premiumdumbwaiters@gmail.com?subject=' + encodeURIComponent('Quote or tender inquiry') + '&body=' + encodeURIComponent(lines.join('\n'));
+  const button = form.querySelector('button');
+  const status = form.querySelector('[role=status]');
+  const data = Object.fromEntries(new FormData(form));
+  button.disabled = true;
+  button.textContent = 'Sending';
+  status.textContent = '';
+  try {
+    const res = await fetch(form.action.replace('.co/', '.co/ajax/'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const reply = await res.json();
+    if (!res.ok || String(reply.success) !== 'true') throw new Error(reply.message);
+    form.reset();
+    status.textContent = 'Thank you. Your message has been sent.';
+  } catch (err) {
+    // Never lose a lead: keep what was typed, and offer the phone and a ready-made email instead.
+    const body = ['Name', 'Email', 'Phone', 'Message'].map(k => k + ': ' + (data[k.toLowerCase()] || '')).join('\n');
+    const link = document.createElement('a');
+    link.href = 'mailto:premiumdumbwaiters@gmail.com?subject=Website%20enquiry&body=' + encodeURIComponent(body);
+    link.textContent = 'send it by email';
+    status.append('Your message was not sent. Please call 1300 330 001 or ', link, '.');
+  }
+  button.disabled = false;
+  button.textContent = 'Send message';
 });

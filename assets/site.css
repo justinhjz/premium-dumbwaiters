@@ -100,7 +100,7 @@ caption{text-align:left;font-size:20px;font-weight:600;padding-bottom:var(--s2)}
 label{display:block;font-weight:600}label input,label select,label textarea{margin-top:6px}
 #quote h2,.contact h2{font-size:30px;line-height:1.15}
 .after{margin-top:var(--s4)}.photo--intro{max-height:760px;overflow:hidden}
-#quote h4{margin-top:0}
+#quote h4{margin-top:0}#quote [role=status]{margin:0 0 var(--s2);color:var(--ink);font-weight:600}#quote [role=status]:empty{margin:0}.btn:disabled{opacity:.6;cursor:default}
 input,textarea,select{display:block;width:100%;margin-bottom:var(--s2);padding:15px 16px;border:1px solid #8a9095;border-radius:0;background:#fff;color:var(--ink);font:17px Archivo,Arial,sans-serif}
 textarea{height:180px}::placeholder{color:var(--muted);opacity:1}
 .btn{min-height:52px;padding:0 var(--s3);border:0;background:var(--ink);color:#fff;font:600 17px Archivo,Arial,sans-serif;cursor:pointer}form .btn{width:100%;margin-bottom:var(--s2)}
