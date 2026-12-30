@@ -1,25 +1,20 @@
-// Sends the enquiry form to the business inbox, because GitHub Pages cannot receive forms.
-// WEB3FORMS_KEY: the public key from web3forms.com. While it is empty, the form uses formsubmit.co.
-const WEB3FORMS_KEY = '';
+// Sends the enquiry form to the business inbox through web3forms.com, because GitHub Pages cannot receive forms.
 const form = document.getElementById('quote');
 if (form) form.addEventListener('submit', async e => {
   e.preventDefault();
   const button = form.querySelector('button');
   const status = form.querySelector('[role=status]');
   const data = Object.fromEntries(new FormData(form));
-  const payload = WEB3FORMS_KEY
-    ? { access_key: WEB3FORMS_KEY, subject: data._subject, from_name: 'Premium Dumbwaiters website', name: data.name, email: data.email, phone: data.phone, message: data.message }
-    : data;
-  if (data._honey) return;
+  if (data.botcheck) return;
   button.disabled = true;
   button.textContent = 'Sending';
   status.textContent = '';
   try {
-    const res = await fetch(WEB3FORMS_KEY ? 'https://api.web3forms.com/submit' : form.action.replace('.co/', '.co/ajax/'), {
+    const res = await fetch(form.action, {
       signal: AbortSignal.timeout(15000),
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(data)
     });
     const reply = await res.json();
     if (!res.ok || String(reply.success) !== 'true') throw new Error(reply.message);
